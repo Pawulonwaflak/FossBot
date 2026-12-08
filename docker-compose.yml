@@ -32,4 +32,4 @@ services:
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix
       - ./ws_fossbot:/fossbot_ros2/ws_fossbot
-    command: bash -c "source /fossbot_ros2/ws_fossbot/install/setup.bash && ros2 launch fossbot_gesture_control nodes.launch.py"
+    command: bash -c "source /fossbot_ros2/ws_fossbot/install/setup.bash && ros2 launch fossbot_gesture_control nodes.launch.py mode:=${MODE:-gesture}"

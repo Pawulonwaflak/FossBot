@@ -27,7 +27,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'gesture_steering = fossbot_gesture_control.gesture_steering:main'
+            'gesture_steering = fossbot_gesture_control.gesture_steering:main',
+            'click_steering = fossbot_gesture_control.click_steering:main',
         ],
     },
 )

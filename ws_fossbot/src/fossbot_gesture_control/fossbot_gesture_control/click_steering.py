@@ -10,16 +10,16 @@ WIDTH, HEIGHT = 640, 480
 class ClickSteering(Node):
     def __init__(self):
         super().__init__("click_steering")
-        self.declare_parameter("speed", 0.2)
+        self.declare_parameter("speed", 0.7)
         self.speed = self.get_parameter("speed").value
 
-        self.publisher = self.create_publisher(Twist, "/cmd_vel", 10)
+        self.publisher = self.create_publisher(Twist, "/cmd_vel", 50)
         self.command = "stop"
         self.click = None
 
         cv2.namedWindow("Click steering")
         cv2.setMouseCallback("Click steering", self.on_mouse)
-        self.timer = self.create_timer(0.1, self.update)   # 10 Hz
+        self.timer = self.create_timer(0.02, self.update)   
 
     def on_mouse(self, event, x, y, flags, param):
         if event == cv2.EVENT_LBUTTONDOWN:
@@ -57,7 +57,7 @@ def main():
         pass
     finally:
         if rclpy.ok():
-            node.publisher.publish(Twist())   # stop the robot on exit
+            node.publisher.publish(Twist())  
         cv2.destroyAllWindows()
         node.destroy_node()
         if rclpy.ok():
