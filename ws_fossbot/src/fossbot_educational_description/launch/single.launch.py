@@ -117,6 +117,14 @@ def generate_launch_description():
         parameters=[{'use_sim_time': LaunchConfiguration('use_sim_time')}]
     )
 
+    gesture_steering_node = Node(
+        package='fossbot_gesture_control',
+        executable='gesture_steering',
+        name='gesture_steering',
+        output='screen',
+        parameters=[{'use_sim_time': LaunchConfiguration('use_sim_time')}]
+    )
+
     # Define and return the LaunchDescription
     return LaunchDescription([
         world_arg,
@@ -139,5 +147,6 @@ def generate_launch_description():
         spawn_entity_node,
         rviz2_node,
         dashboard_node,
-        ros_gz_bridge
+        ros_gz_bridge,
+        gesture_steering_node
     ])
