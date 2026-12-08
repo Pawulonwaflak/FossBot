@@ -1,0 +1,35 @@
+services:
+  robot:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM ros2_fossbot_edu
+        RUN apt-get update && apt-get install -y ros-jazzy-v4l2-camera
+    network_mode: host
+    ipc: host
+    pid: host
+    environment:
+      - DISPLAY
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - ./ws_fossbot:/fossbot_ros2/ws_fossbot
+    devices:
+      - /dev/dri
+      - /dev/video0
+    command: bash -c "source /fossbot_ros2/ws_fossbot/install/setup.bash && ros2 launch fossbot_educational_description single.launch.py world:=simple_shapes.sdf"
+
+  nodes:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM ros2_fossbot_edu
+        RUN pip3 install --break-system-packages --ignore-installed mediapipe
+    network_mode: host
+    ipc: host
+    pid: host
+    environment:
+      - DISPLAY
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - ./ws_fossbot:/fossbot_ros2/ws_fossbot
+    command: bash -c "source /fossbot_ros2/ws_fossbot/install/setup.bash && ros2 launch fossbot_gesture_control nodes.launch.py"

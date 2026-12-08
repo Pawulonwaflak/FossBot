@@ -31,7 +31,8 @@ class Dashboard(Node):
         self.x = position.x
         self.y = position.y
 
-    def plot_dashboard(self):    
+    def plot_dashboard(self):
+        plt.rcParams['figure.raise_window'] = False
         plt.ion()
         fig, axs = plt.subplots(2, 1, figsize=(8, 6))
         while rclpy.ok():

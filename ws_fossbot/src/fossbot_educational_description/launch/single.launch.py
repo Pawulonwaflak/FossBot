@@ -109,20 +109,26 @@ def generate_launch_description():
                 condition=IfCondition(LaunchConfiguration('rviz'))
     )
 
-    dashboard_node = Node(
-        package='fossbot_educational_description',
-        executable='dashboard',
-        name='dashboard',
-        output='screen',
-        parameters=[{'use_sim_time': LaunchConfiguration('use_sim_time')}]
-    )
+    # dashboard_node = Node(
+    #     package='fossbot_educational_description',
+    #     executable='dashboard',
+    #     name='dashboard',
+    #     output='screen',
+    #     parameters=[{'use_sim_time': LaunchConfiguration('use_sim_time')}]
+    # )
 
-    gesture_steering_node = Node(
-        package='fossbot_gesture_control',
-        executable='gesture_steering',
-        name='gesture_steering',
+    # gesture_steering_node = Node(
+    #     package='fossbot_gesture_control',
+    #     executable='gesture_steering',
+    #     name='gesture_steering',
+    #     output='screen',
+    #     parameters=[{'use_sim_time': LaunchConfiguration('use_sim_time')}]
+    # )
+    camera_node = Node(
+        package='v4l2_camera',
+        executable='v4l2_camera_node',
+        name='v4l2_camera',
         output='screen',
-        parameters=[{'use_sim_time': LaunchConfiguration('use_sim_time')}]
     )
 
     # Define and return the LaunchDescription
@@ -146,7 +152,6 @@ def generate_launch_description():
         start_gazebo,
         spawn_entity_node,
         rviz2_node,
-        dashboard_node,
         ros_gz_bridge,
-        gesture_steering_node
+        camera_node,
     ])

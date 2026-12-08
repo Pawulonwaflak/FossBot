@@ -1,5 +1,8 @@
 import os
 import rclpy
+import numpy as np
+from rclpy.qos import qos_profile_sensor_data
+from sensor_msgs.msg import Image
 from rclpy.node import Node
 from geometry_msgs.msg import Twist
 import cv2
@@ -37,6 +40,12 @@ def classify_gesture(landmarks):
         return "forward"
     if index and middle and ring and pinky:
         return "back"
+
+    if index and middle and not (ring or pinky):
+        return "arc_left"      # peace
+    if index and pinky and not (middle or ring):
+        return "arc_right"     # rock
+
     return "stop"
 
 
@@ -47,7 +56,12 @@ def gesture_to_twist(gesture):
         twist.linear.x = FORWARD_SPEED
     elif gesture == "back":
         twist.linear.x = -FORWARD_SPEED
-
+    elif gesture == "arc_left":
+        twist.linear.x = FORWARD_SPEED
+        twist.angular.z = TURN_SPEED
+    elif gesture == "arc_right":
+        twist.linear.x = FORWARD_SPEED
+        twist.angular.z = -TURN_SPEED
     # TODO (Step 6): set twist.linear.x / twist.angular.z for each gesture.
     return twist
 
@@ -63,13 +77,11 @@ class GestureSteering(Node):
             num_hands=1)
         self.landmarker = vision.HandLandmarker.create_from_options(options)
 
-        self.capture = cv2.VideoCapture(0)            # 0 = default webcam
-        self.timer = self.create_timer(0.1, self.process_frame)   # 10 Hz
+        self.subscription = self.create_subscription(Image, "/image_raw", self.process_frame, qos_profile_sensor_data)  # 10 Hz
 
-    def process_frame(self):
-        ok, frame = self.capture.read()
-        if not ok:
-            return
+    def process_frame(self, msg):
+        frame = np.frombuffer(msg.data, dtype=np.uint8).reshape(msg.height, msg.width, 3)
+        frame = cv2.cvtColor(frame, cv2.COLOR_RGB2BGR)
         frame = cv2.flip(frame, 1)                    # mirror, so it feels natural
         rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
         result = self.landmarker.detect(
