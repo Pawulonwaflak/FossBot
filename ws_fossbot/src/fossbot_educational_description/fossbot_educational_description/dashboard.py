@@ -40,13 +40,11 @@ class Dashboard(Node):
             axs[0].cla()
             axs[1].cla()
 
-            # Plot velocities
             axs[0].bar(['Vx', 'Vy', 'Omega'], [self.vx, self.vy, self.omega], color=['blue', 'orange', 'green'])
             axs[0].set_ylim(-2, 2)
             axs[0].set_title('Velocities')
             axs[0].set_ylabel('m/s or rad/s')
 
-            # Plot position
             axs[1].scatter(self.x, self.y, color='red')
             axs[1].set_xlim(-2, 2)
             axs[1].set_ylim(-2, 2)
